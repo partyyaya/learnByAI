@@ -1204,7 +1204,43 @@ class AppTest {
 }
 ```
 
+### 為什麼這樣命名、為什麼放在同一個 package
+
+```
+src/main/java/com/example/todo/App.java       ← 被測的類別
+src/test/java/com/example/todo/AppTest.java   ← 測它的類別：同一個 package，名字多一個 Test
+```
+
+**package 路徑相同**：兩個檔案第一行都是 `package com.example.todo;`，所以 `AppTest` 和 `App` 屬於同一個 package。
+測試因此讀得到 `App` 裡沒寫 `public` 的成員（package-private），不用為了測試把東西改成 `public`。
+
+**名字一定要不同**：檔名跟著類別名稱走，所以真正要問的是「類別為什麼不能同名」。
+跑測試時，`main` 和 `test` 編譯出來的 class 會放在同一條 classpath 上，而且 `test` 那份排在前面；
+兩邊都叫 `App`，就是同一個名字 `com.example.todo.App`，真正的 `App` 會被蓋掉。
+實測在 `src/test/java/com/example/todo/` 再放一個回傳 `"FAKE"` 的 `App`，`mvn test` 拿到的是假的那個：
+
+```
+expected: "Hello, Java"
+ but was: "FAKE"
+```
+
+**名字為什麼這樣取**：
+
+| 名稱 | 規則 | 為什麼 |
+|---|---|---|
+| `App` | 放 `main` 方法的進入點類別 | 純慣例，叫什麼都可以；Maven 官方的範例專案也叫 `App` |
+| `AppTest` | 被測類別名稱 + `Test` | Maven 預設只執行名稱符合 `*Test`、`Test*`、`*Tests`、`*TestCase` 的類別（第 10 章 10.10）；IDE 也靠這個名字在兩者之間一鍵跳轉 |
+| `greet_returnsGreetingWithName` | 寫出「測哪個方法、預期什麼結果」 | 測試失敗時，光看名字就知道壞在哪；命名有幾種流派，第 11 章 11.7 會比較 |
+| `@DisplayName("…")` | 給人看的說明，可以寫中文 | 顯示在測試報告和 IDE 裡 |
+
+> ⚠️ **測試類別取錯名字最危險**：實測把 `AppTest` 改名成 `AppCheck`，`mvn test` 照樣 `BUILD SUCCESS`，
+> 但其實一個測試都沒跑。
+>
+> `class AppTest` 和測試方法都沒寫 `public`：JUnit 5 不需要，第 11 章 11.4 會說明。
+
 ```bash
+# -q（--quiet）：只印錯誤，沒有輸出就是成功
+#   想確認測試真的有跑，拿掉 -q 看「Tests run: 1」這行的數字
 mvn -q test           # 跑測試
 mvn -q compile        # 只編譯
 mvn clean             # 清掉 target/
