@@ -356,6 +356,14 @@ Capstone             整合成一個可上線的服務（12-capstone）
 
 ---
 
+## 附錄
+
+| # | 檔案 | 主題 | 什麼時候讀 |
+|---|------|------|-----------|
+| A | [ai-assisted-development.md](./ai-assisted-development.md) | 用 AI 開發 Java 專案：`CLAUDE.md`／`AGENTS.md`、Skills、hook 與工具（Claude Code 與 Codex） | 開始用 AI 程式助理寫課程的練習專案之前；範例用 01 站的 Todo 與 12 站的 shop |
+
+---
+
 ## 環境需求
 
 | 項目 | 版本 / 建議 |
