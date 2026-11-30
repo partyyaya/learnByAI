@@ -1,5 +1,47 @@
 # 第 14 章：常用標準 API 與工具庫——按用途選型與實作
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [工具索引：點擊名稱查看使用方法](#工具索引點擊名稱查看使用方法)
+- [14.1 學習目標與閱讀方式](#141-學習目標與閱讀方式)
+- [14.2 選型原則](#142-選型原則)
+- [14.3 建立可以直接跑的練習專案](#143-建立可以直接跑的練習專案)
+- [14.4 日期與時間：java.time](#144-日期與時間javatime)
+- [14.5 金額、幣別、分／元與匯率](#145-金額幣別分元與匯率)
+- [14.6 國家／地區、語言與本地化：Locale、ResourceBundle](#146-國家地區語言與本地化localeresourcebundle)
+- [14.7 國際電話：libphonenumber](#147-國際電話libphonenumber)
+- [14.8 字串：JDK、Commons Lang、Commons Text](#148-字串jdkcommons-langcommons-text)
+- [14.9 Unicode 與多語訊息：ICU4J](#149-unicode-與多語訊息icu4j)
+- [14.10 集合工具：JDK 與 Guava](#1410-集合工具jdk-與-guava)
+- [14.11 檔案、串流與 BOM：Files + Commons IO](#1411-檔案串流與-bomfiles--commons-io)
+- [14.12 JSON：Jackson](#1412-jsonjackson)
+- [14.13 CSV：Commons CSV](#1413-csvcommons-csv)
+- [14.14 Excel：Apache POI](#1414-excelapache-poi)
+- [14.15 PDF：Apache PDFBox](#1415-pdfapache-pdfbox)
+- [14.16 HTML：jsoup](#1416-htmljsoup)
+- [14.17 HTTP：JDK HttpClient](#1417-httpjdk-httpclient)
+- [14.18 本機快取：Caffeine](#1418-本機快取caffeine)
+- [14.19 欄位驗證：Jakarta Validation + Hibernate Validator](#1419-欄位驗證jakarta-validation--hibernate-validator)
+- [14.20 設定：Properties、環境變數與 SnakeYAML](#1420-設定properties環境變數與-snakeyaml)
+- [14.21 日誌：SLF4J + 一個 provider](#1421-日誌slf4j--一個-provider)
+- [14.22 有限重試：Resilience4j Retry](#1422-有限重試resilience4j-retry)
+- [14.23 UUID、Base64、摘要與安全隨機數：JDK](#1423-uuidbase64摘要與安全隨機數jdk)
+- [14.24 單位換算：Units of Measurement／Indriya](#1424-單位換算units-of-measurementindriya)
+- [14.25 其他常見工具：如何與本章主選搭配](#1425-其他常見工具如何與本章主選搭配)
+- [14.26 組合範例：跨國訂單的換匯預覽](#1426-組合範例跨國訂單的換匯預覽)
+- [14.27 執行驗證與練習](#1427-執行驗證與練習)
+- [14.28 常見錯誤與驗收清單](#1428-常見錯誤與驗收清單)
+- [14.29 官方文件索引](#1429-官方文件索引)
+
+</details>
+
+<!-- /toc -->
+
 > 日期怎麼轉時區、金額怎麼換算、國家清單哪裡來、Excel 怎麼產生？
 > 本章整理一般 Java 後端經常遇到的工具，讓你可以按需求查找，並拿範例直接實驗。
 

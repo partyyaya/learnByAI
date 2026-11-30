@@ -1,5 +1,37 @@
 # 第 06 章：Lambda、Stream 與 Optional
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [6.1 學習目標](#61-學習目標)
+- [6.2 從匿名類別到 Lambda](#62-從匿名類別到-lambda)
+- [6.3 函式介面](#63-函式介面)
+- [6.4 方法參考](#64-方法參考)
+- [6.5 閉包與 effectively final](#65-閉包與-effectively-final)
+- [6.6 自訂函式介面：寫出高階函式](#66-自訂函式介面寫出高階函式)
+- [6.7 Stream 的三段式與惰性求值](#67-stream-的三段式與惰性求值)
+- [6.8 中間操作](#68-中間操作)
+- [6.9 終端操作](#69-終端操作)
+- [6.10 `Collectors`：Stream 的真正威力](#610-collectorsstream-的真正威力)
+- [6.11 `reduce` vs `collect`](#611-reduce-vs-collect)
+- [6.12 原始型別 Stream](#612-原始型別-stream)
+- [6.13 實務案例：訂單報表](#613-實務案例訂單報表)
+- [6.14 `Optional`](#614-optional)
+- [6.15 平行流：四個陷阱](#615-平行流四個陷阱)
+- [6.16 Stream 什麼時候不該用](#616-stream-什麼時候不該用)
+- [6.17 練習專案：Todo 統計改用 Stream](#617-練習專案todo-統計改用-stream)
+- [6.18 常見錯誤](#618-常見錯誤)
+- [6.19 本章練習](#619-本章練習)
+- [6.20 驗收清單](#620-驗收清單)
+
+</details>
+
+<!-- /toc -->
+
 > Java 8 的這三樣東西，讓 Java 從「囉唆」變成「還算現代」。但也造就了兩種極端：
 > 一種人完全不用，還在寫三層巢狀 for 迴圈；另一種人一行寫 200 字，
 > `.stream().map().filter().flatMap().collect(groupingBy(..., mapping(..., toList())))`，

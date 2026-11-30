@@ -1,5 +1,35 @@
 # 第 05 章：集合框架與泛型
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [5.1 學習目標](#51-學習目標)
+- [5.2 集合框架地圖](#52-集合框架地圖)
+- [5.3 `List`：`ArrayList` vs `LinkedList`](#53-listarraylist-vs-linkedlist)
+- [5.4 `List` 常用操作與四個陷阱](#54-list-常用操作與四個陷阱)
+- [5.5 `Set`：三種實作的取捨](#55-set三種實作的取捨)
+- [5.6 `Map`：最重要的集合](#56-map最重要的集合)
+- [5.7 `equals` / `hashCode` 契約：本章最重要的一節](#57-equals--hashcode-契約本章最重要的一節)
+- [5.8 不可變集合與防禦性拷貝](#58-不可變集合與防禦性拷貝)
+- [5.9 迭代與 `ConcurrentModificationException`](#59-迭代與-concurrentmodificationexception)
+- [5.10 排序：`Comparable` 與 `Comparator`](#510-排序comparable-與-comparator)
+- [5.11 `Queue` / `Deque` / `PriorityQueue`](#511-queue--deque--priorityqueue)
+- [5.12 泛型](#512-泛型)
+- [5.13 併發集合概觀](#513-併發集合概觀)
+- [5.14 集合選型決策表](#514-集合選型決策表)
+- [5.15 練習專案：用集合重構 Todo](#515-練習專案用集合重構-todo)
+- [5.16 常見錯誤](#516-常見錯誤)
+- [5.17 本章練習](#517-本章練習)
+- [5.18 驗收清單](#518-驗收清單)
+
+</details>
+
+<!-- /toc -->
+
 > 你每天寫的 Java，大概有一半時間在操作集合。選錯一個集合，可能讓一支 API 從 20ms 變成 2 秒；
 > `hashCode` 寫錯一行，可能讓你「放進 `HashMap` 的東西找不到」。
 >

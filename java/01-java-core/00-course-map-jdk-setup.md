@@ -1,5 +1,31 @@
 # 第 00 章：課程地圖、JDK 版本與環境安裝
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [0.1 學習目標](#01-學習目標)
+- [0.2 這門課要把你帶到哪裡](#02-這門課要把你帶到哪裡)
+- [0.3 JDK、JRE、JVM 到底差在哪](#03-jdkjrejvm-到底差在哪)
+- [0.4 版本策略：LTS 是什麼，我該選哪一版](#04-版本策略lts-是什麼我該選哪一版)
+- [0.5 發行商：同樣是 21，為什麼有五種下載](#05-發行商同樣是-21為什麼有五種下載)
+- [0.6 安裝：管好多版本，而不是裝一個](#06-安裝管好多版本而不是裝一個)
+- [0.7 IDE 設定](#07-ide-設定)
+- [0.8 第一支程式：把每一個字都講清楚](#08-第一支程式把每一個字都講清楚)
+- [0.9 編譯與執行流程：JVM 在背後做了什麼](#09-編譯與執行流程jvm-在背後做了什麼)
+- [0.10 建立本課的 Maven 專案骨架](#010-建立本課的-maven-專案骨架)
+- [0.11 常見錯誤與排查](#011-常見錯誤與排查)
+- [0.12 用除錯器：比 `println` 快十倍的那個按鈕](#012-用除錯器比-println-快十倍的那個按鈕)
+- [0.13 本章練習](#013-本章練習)
+- [0.14 驗收清單](#014-驗收清單)
+
+</details>
+
+<!-- /toc -->
+
 > 學 Java 最常見的第一個坑，不是語法，而是**環境**。
 > 「我電腦裡到底有幾個 Java？」「公司專案是 8，教材是 21，我該裝哪個？」「為什麼同事跑得起來我跑不起來？」
 > 這章先把版本、發行商、安裝、編譯流程弄清楚，之後每一章你才有一個能跑、能重現的環境。
@@ -977,13 +1003,40 @@ JVM 啟動時用解譯器執行（啟動快、執行慢）；當某段程式碼�
 
 ### 手動建立（推薦，比背 archetype 指令實在）
 
+**① 建立專案根目錄，並進到裡面。** 位置自己決定，下面用 `~/projects`；
+Windows 讀者要放在 WSL 的 Linux 這一側（0.6 Windows 的「步驟 5：專案放哪」）。
+
 ```bash
-mkdir -p demo/src/main/java/com/example/todo   # -p：中間目錄不存在就一併建立，已存在也不報錯
-mkdir -p demo/src/test/java/com/example/todo
-cd demo
+# -p：中間目錄不存在就一併建立，已存在也不報錯
+mkdir -p ~/projects/demo
+cd ~/projects/demo
 ```
 
-Maven 的目錄慣例（**約定優於設定**，記住就好）：
+> **已經自己建好資料夾了？** 直接 `cd` 進那個資料夾，跳過 ①，做 ② 就好，資料夾不一定要叫 `demo`。
+> 後面課文說的 `demo/`，指的都是你的專案根目錄。
+> 如果 0.8 練習時建過一個放 `Hello.java` 的 `demo/`，也可以直接沿用它：Maven 只編譯 `src/main/java` 底下的程式，
+> 根目錄的 `Hello.java` 不會影響建置。
+
+**② 在專案根目錄裡建立 Maven 的目錄。** 以下指令都不帶 `demo/` 前綴，所以不管資料夾叫什麼，都建在你目前所在的位置：
+
+```bash
+# {a,b,c}：展開成多個路徑（bash、zsh 都支援；Windows 請在 WSL2 裡執行）
+mkdir -p src/main/java/com/example/todo/{model,repository,service,exception,cli,support,importer,leak}
+mkdir -p src/main/java/com/example/report
+mkdir -p src/main/resources
+mkdir -p src/test/java/com/example/todo
+mkdir -p src/test/resources
+
+# 確認位置：你應該在專案根目錄，而且底下有 src/
+pwd    # …/demo（或你自己的資料夾）
+ls     # 看得到 src
+```
+
+② 的第一行一次建好第 01～09 章會用到的 package，每個 package 的用途見下面的表。
+如果 `pwd` 顯示的不是你的專案資料夾，代表 ② 建錯了地方（通常是跳過 ① 卻忘了先 `cd`）：
+先 `cd` 進專案資料夾重做 ②，再回頭刪掉建錯地方的 `src/`（刪之前確認裡面只有剛建的空目錄）。
+
+Maven 的目錄慣例（**約定優於設定**）：
 
 ```
 demo/
@@ -999,7 +1052,50 @@ demo/
 └── target/                      ← 建置產出（.class、jar）；加入 .gitignore
 ```
 
-`pom.xml`：
+### 為什麼要 `src/main/java` 這三層
+
+`src/main/java/com/example/todo` 其實是兩件事疊在一起：
+
+```
+src/main/java/          ← Maven 的約定：Maven 只到這裡找要編譯的程式
+  com/example/todo/     ← Java 的規定：package com.example.todo 就放在這個路徑
+```
+
+前面三層，每一層都在把兩種東西分開：
+
+| 這一層 | 分開了什麼 | 為什麼要分 |
+|---|---|---|
+| `src/` | 原始碼 vs 根目錄的其他東西（`pom.xml`、`target/`） | `target/` 是建置產出，`mvn clean` 會整個刪掉；原始碼放在 `src/` 底下，跟它清楚分開 |
+| `main/` vs `test/` | 產品程式 vs 測試程式 | 打包成 jar 只放 `main`；JUnit 這類 `test` scope 的依賴只有 `test` 看得到，產品程式不會不小心用到 |
+| `java/` vs `resources/` | 要編譯的 vs 原封不動複製的 | `.java` 要經過 `javac` 編譯；設定檔這類資源直接複製進 jar（第 10 章 10.6 節） |
+
+`main` 和 `test` 底下用同一套 package 路徑，測試類別就跟被測的類別在同一個 package，讀得到 package-private 的成員（第 11 章會用到）。
+
+> 這三層不是 Java 語言的要求：不用 Maven 的話，`com/example/todo/App.java` 直接用 `javac` 編譯也沒問題。
+> Maven 也允許在 `pom.xml` 改位置，但幾乎沒人這樣做。全世界的 Maven、Gradle 專案都長這樣，
+> IDE、Spring Boot、CI 也都預設這個結構，clone 任何專案下來，你都知道程式和測試在哪。
+
+### 第 01～09 章用到的 package
+
+| package | 放什麼 | 從第幾章開始 |
+|---|---|---|
+| `com.example.todo` | `App.java`（進入點） | 00 |
+| `com.example.todo.model` | `Todo`、`Priority` | 02 |
+| `com.example.report` | 第 02 章存取修飾子的跨 package 實驗 | 02 |
+| `com.example.todo.repository` | 存取 Todo 的介面與實作 | 03 |
+| `com.example.todo.service` | `TodoService`、`Notifier` | 03 |
+| `com.example.todo.exception` | 自訂例外 | 04 |
+| `com.example.todo.cli` | `TodoCli`（最外層的錯誤處理） | 04 |
+| `com.example.todo.support` | `Json`、`TodoFileStore` 等工具 | 07 |
+| `com.example.todo.importer` | 併發匯入 | 08 |
+| `com.example.todo.leak` | 故意做出來的記憶體洩漏實驗 | 09 |
+
+只建到第 09 章，是因為第 10 章會把這個專案拆成四個模組（類別一行都不用改，只是搬家），
+第 14 章則另開一個 `toolbox-lab` 專案。第 10 章之後的目錄，跟著各章再建就好。
+
+### 寫 `pom.xml`
+
+在 `demo/` 根目錄建立 `pom.xml`：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1115,7 +1211,7 @@ mvn clean             # 清掉 target/
 mvn -q exec:java -Dexec.mainClass=com.example.todo.App   # 需要 exec 外掛，第 10 章講
 ```
 
-`demo/.gitignore`（專案根目錄，跟 `pom.xml` 同一層；你前面已經 `cd demo`，所以在這裡建檔即可）：
+`demo/.gitignore`（專案根目錄，跟 `pom.xml` 同一層；你前面已經 `cd` 進專案根目錄，所以在這裡建檔即可）：
 
 ```gitignore
 target/

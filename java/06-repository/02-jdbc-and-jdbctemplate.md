@@ -1,5 +1,37 @@
 # 第 02 章：JDBC 與 JdbcTemplate
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [2.1 學習目標](#21-學習目標)
+- [2.2 從 30 行樣板開始](#22-從-30-行樣板開始)
+- [2.3 ★ PreparedStatement 與 SQL Injection](#23--preparedstatement-與-sql-injection)
+- [2.4 `JdbcTemplate` 的三個方法族](#24-jdbctemplate-的三個方法族)
+- [2.5 ★ 把 `ResultSet` 變成物件](#25--把-resultset-變成物件)
+- [2.6 ★ 具名參數](#26--具名參數)
+- [2.7 SQL 放在哪裡](#27-sql-放在哪裡)
+- [2.8 ★★ `save()`：新增與更新是同一個方法](#28--save新增與更新是同一個方法)
+- [2.9 `RowMapper` 的健壯性：資料庫裡有你不認識的值](#29-rowmapper-的健壯性資料庫裡有你不認識的值)
+- [2.10 `KeyHolder`：拿回自動產生的主鍵](#210-keyholder拿回自動產生的主鍵)
+- [2.11 原子 UPDATE 與熱點列](#211-原子-update-與熱點列)
+- [2.12 ★★ 例外翻譯：從約束違反到使用者看得懂的話](#212--例外翻譯從約束違反到使用者看得懂的話)
+- [2.13 批次操作入門](#213-批次操作入門)
+- [2.14 `JdbcClient`（Spring Framework 6.1 / Boot 3.2）](#214-jdbcclientspring-framework-61--boot-32)
+- [2.15 shop-service 的完整實作](#215-shop-service-的完整實作)
+- [2.16 常見誤區](#216-常見誤區)
+- [2.17 本章練習](#217-本章練習)
+- [2.18 驗收清單](#218-驗收清單)
+- [2.19 下一章預告](#219-下一章預告)
+- [2.20 本章的實驗環境與結果](#220-本章的實驗環境與結果)
+
+</details>
+
+<!-- /toc -->
+
 > 00 章 0.12.4 交出了一個 `JdbcOrderRepository` 的**骨架**，
 > 並且老實說了：「這一版刻意只做到能跑」。
 >

@@ -1,5 +1,36 @@
 # 第 01 章：IoC 容器與依賴注入
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [1.1 學習目標](#11-學習目標)
+- [1.2 從一次真實的重構開始](#12-從一次真實的重構開始)
+- [1.3 三個名詞的精確定義](#13-三個名詞的精確定義)
+- [1.4 Spring 容器：`BeanFactory` 與 `ApplicationContext`](#14-spring-容器beanfactory-與-applicationcontext)
+- [1.5 註冊 Bean 的三條路](#15-註冊-bean-的三條路)
+- [1.6 元件掃描的規則與陷阱](#16-元件掃描的規則與陷阱)
+- [1.7 三種注入方式，以及為什麼只該用建構子](#17-三種注入方式以及為什麼只該用建構子)
+- [1.8 同型別有多個 Bean 怎麼辦](#18-同型別有多個-bean-怎麼辦)
+- [1.9 條件式 Bean：依環境決定要不要建立](#19-條件式-bean依環境決定要不要建立)
+- [1.10 Bean 的作用域](#110-bean-的作用域)
+- [1.11 Bean 的生命週期](#111-bean-的生命週期)
+- [1.12 擴充點：`BeanPostProcessor` 與 `BeanFactoryPostProcessor`](#112-擴充點beanpostprocessor-與-beanfactorypostprocessor)
+- [1.13 循環依賴](#113-循環依賴)
+- [1.14 `@Configuration` 的 `proxyBeanMethods`](#114-configuration-的-proxybeanmethods)
+- [1.15 延遲初始化與啟動效能](#115-延遲初始化與啟動效能)
+- [1.16 實戰：把訂單服務容器化改造](#116-實戰把訂單服務容器化改造)
+- [1.17 常見錯誤速查](#117-常見錯誤速查)
+- [1.18 本章練習](#118-本章練習)
+- [1.19 驗收清單](#119-驗收清單)
+
+</details>
+
+<!-- /toc -->
+
 > 這是整個 Spring 的地基。後面所有的「魔法」——`@Transactional`、`@Cacheable`、`@PreAuthorize`——
 > 都建立在一件事上：**你的物件不是你 `new` 出來的，是容器建立、組裝、包裝後交給你的。**
 > 只要你手上拿的不是「原始物件」而是「容器給你的東西」，框架就有機會在中間動手腳。

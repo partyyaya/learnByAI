@@ -1,5 +1,30 @@
 # 第 01 章：架構與 Filter Chain
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [1.1 學習目標](#11-學習目標)
+- [1.2 一個請求到底穿過了什麼](#12-一個請求到底穿過了什麼)
+- [1.3 把軌跡打開：`TRACE` 日誌](#13-把軌跡打開trace-日誌)
+- [1.4 十六個 Filter，一個一個看](#14-十六個-filter一個一個看)
+- [1.5 `SecurityContext` 的載入與儲存](#15-securitycontext-的載入與儲存)
+- [1.6 順序：自訂 Filter 該插在哪](#16-順序自訂-filter-該插在哪)
+- [1.7 多條 `SecurityFilterChain`](#17-多條-securityfilterchain)
+- [1.8 例外的出口](#18-例外的出口)
+- [1.9 `SecurityContextHolder` 與執行緒](#19-securitycontextholder-與執行緒)
+- [1.10 shop-service 落地](#110-shop-service-落地)
+- [1.11 常見誤區](#111-常見誤區)
+- [1.12 本章小結](#112-本章小結)
+- [1.13 下一章預告](#113-下一章預告)
+
+</details>
+
+<!-- /toc -->
+
 > 00 章的六個事故裡，有三個的答案是同一句話：**「這取決於 Filter 的位置。」**
 >
 > ```

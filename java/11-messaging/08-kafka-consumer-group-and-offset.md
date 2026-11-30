@@ -1,5 +1,28 @@
 # 第 08 章：Kafka 消費者與位移
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [8.1 學習目標](#81-學習目標)
+- [8.2 consumer group：分區怎麼分給消費者](#82-consumer-group分區怎麼分給消費者)
+- [8.3 rebalance 造成的重複 ★★★](#83-rebalance-造成的重複-)
+- [8.4 位移什麼時候被寫下來](#84-位移什麼時候被寫下來)
+- [8.5 兩個逾時：`session.timeout.ms` 與 `max.poll.interval.ms` ★★★](#85-兩個逾時sessiontimeoutms-與-maxpollintervalms-)
+- [8.6 `@KafkaListener` 的併發模型](#86-kafkalistener-的併發模型)
+- [8.7 重放：位移重設的 SOP ★★](#87-重放位移重設的-sop-)
+- [8.8 維運：怎麼看一個 consumer group 健不健康](#88-維運怎麼看一個-consumer-group-健不健康)
+- [8.9 常見誤區](#89-常見誤區)
+- [8.10 本章小結](#810-本章小結)
+- [8.11 下一章預告](#811-下一章預告)
+
+</details>
+
+<!-- /toc -->
+
 > [07 章](./07-kafka-basics-and-producer.md) 把生產者那一側講完了，但它從頭到尾都在迴避一件事：
 > **那些消費者是怎麼知道「自己該讀哪些分區、讀到哪裡」的。**
 >

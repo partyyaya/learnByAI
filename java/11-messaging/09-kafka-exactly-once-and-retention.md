@@ -1,5 +1,27 @@
 # 第 09 章：Kafka 交易與保留
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [9.1 學習目標](#91-學習目標)
+- [9.2 冪等 producer ★★★](#92-冪等-producer-)
+- [9.3 Kafka 交易與 `read_committed` ★★](#93-kafka-交易與-read_committed-)
+- [9.4 「精確一次」保證不到你的資料庫 ★★★](#94-精確一次保證不到你的資料庫-)
+- [9.5 保留策略](#95-保留策略)
+- [9.6 log compaction](#96-log-compaction)
+- [9.7 把 Kafka 當事件來源](#97-把-kafka-當事件來源)
+- [9.8 常見誤區](#98-常見誤區)
+- [9.9 本章小結](#99-本章小結)
+- [9.10 下一章預告](#910-下一章預告)
+
+</details>
+
+<!-- /toc -->
+
 > [07 章](./07-kafka-basics-and-producer.md) 讓你的生產者不漏，[08 章](./08-kafka-consumer-group-and-offset.md) 讓你的消費者不漏。
 > **這一章回答最後一個問題：能不能不重？**
 >

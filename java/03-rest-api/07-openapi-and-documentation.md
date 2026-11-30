@@ -1,5 +1,31 @@
 # 第 07 章：OpenAPI 與文件
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [7.1 學習目標](#71-學習目標)
+- [7.2 為什麼手寫文件一定會過期](#72-為什麼手寫文件一定會過期)
+- [7.3 OpenAPI 3.1 結構總覽](#73-openapi-31-結構總覽)
+- [7.4 Design-first vs Code-first](#74-design-first-vs-code-first)
+- [7.5 建構 orders-api.yaml ★ 本章核心產出](#75-建構-orders-apiyaml--本章核心產出)
+- [7.6 springdoc-openapi（Code-first）](#76-springdoc-openapicode-first)
+- [7.7 寫出人看得懂的文件](#77-寫出人看得懂的文件)
+- [7.8 Mock Server：讓前端不用等後端](#78-mock-server讓前端不用等後端)
+- [7.9 Lint 與 CI](#79-lint-與-ci)
+- [7.10 產生 client SDK](#710-產生-client-sdk)
+- [7.11 文件的發布與呈現](#711-文件的發布與呈現)
+- [7.12 常見誤區](#712-常見誤區)
+- [7.13 本章練習](#713-本章練習)
+- [7.14 驗收清單](#714-驗收清單)
+
+</details>
+
+<!-- /toc -->
+
 > 前面六章的所有決定，都存在你的腦袋和幾份 Markdown 表格裡。
 > 這一章要把它們變成**一份機器可讀的契約** —— 因為只有機器讀得懂的東西，才不會過期。
 >

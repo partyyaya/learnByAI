@@ -1,5 +1,29 @@
 # 第 06 章：OAuth2 與 OIDC（第三方登入）
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [6.1 學習目標與實驗環境](#61-學習目標與實驗環境)
+- [6.2 授權碼流程：一步一步看封包](#62-授權碼流程一步一步看封包)
+- [6.3 PKCE：公開的 client 沒有 secret 怎麼辦](#63-pkce公開的-client-沒有-secret-怎麼辦)
+- [6.4 OIDC：`id_token` 是什麼](#64-oidcid_token-是什麼)
+- [6.5 `oauth2Login`：Spring 幫你做完整個流程](#65-oauth2loginspring-幫你做完整個流程)
+- [6.6 Resource Server：驗「別人發的」token](#66-resource-server驗別人發的token)
+- [6.7 與自家帳號綁定](#67-與自家帳號綁定)
+- [6.8 常見錯誤用法](#68-常見錯誤用法)
+- [6.9 shop-service 落地](#69-shop-service-落地)
+- [6.10 常見誤區](#610-常見誤區)
+- [6.11 本章小結](#611-本章小結)
+- [6.12 下一章預告](#612-下一章預告)
+
+</details>
+
+<!-- /toc -->
+
 > 前五章的使用者都在**你自己的系統**裡有帳號：
 >
 > ```

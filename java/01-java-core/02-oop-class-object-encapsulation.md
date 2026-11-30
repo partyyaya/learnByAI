@@ -1,5 +1,36 @@
 # 第 02 章：類別、物件與封裝
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [2.1 學習目標](#21-學習目標)
+- [2.2 從一團 `main` 到物件：一次真實的重構](#22-從一團-main-到物件一次真實的重構)
+- [2.3 類別與物件](#23-類別與物件)
+- [2.4 建構子](#24-建構子)
+- [2.5 封裝與存取修飾子](#25-封裝與存取修飾子)
+- [2.6 getter / setter：不要無腦全開](#26-getter--setter不要無腦全開)
+- [2.7 `static`：屬於類別，不屬於物件](#27-static屬於類別不屬於物件)
+- [2.8 初始化順序](#28-初始化順序)
+- [2.9 不可變物件：實務上最被低估的設計](#29-不可變物件實務上最被低估的設計)
+- [2.10 `toString` / `equals` / `hashCode` 的基本盤](#210-tostring--equals--hashcode-的基本盤)
+- [2.11 建構子參數太多：Builder 模式](#211-建構子參數太多builder-模式)
+- [2.12 巢狀類別（先建立概念）](#212-巢狀類別先建立概念)
+- [2.13 package 與專案結構](#213-package-與專案結構)
+- [2.14 `enum` 是一種特別的類別](#214-enum-是一種特別的類別)
+- [2.15 `record` 預告](#215-record-預告)
+- [2.16 練習專案：Todo CLI 第一版](#216-練習專案todo-cli-第一版)
+- [2.17 常見錯誤](#217-常見錯誤)
+- [2.18 本章練習](#218-本章練習)
+- [2.19 驗收清單](#219-驗收清單)
+
+</details>
+
+<!-- /toc -->
+
 > 很多人「會 Java 語法」但寫出來的還是程序式程式：一個 `main`、幾百行、一堆 `static` 方法互相呼叫。
 > 這章的目標是讓你能回答一個實務問題：**這段邏輯應該放在哪個類別裡？**
 > 答不出來，Spring Boot 的分層架構就只是抄目錄結構；答得出來，你自然會寫出可測、可改的程式。
@@ -1780,6 +1811,10 @@ public enum MemberLevel {
     }
 
     public BigDecimal apply(BigDecimal amount) {
+        // 用途：算出這個等級打折後的金額
+        // multiply(rate)：金額 × 折扣率，BigDecimal 算出精確值，例如 33.33 × 0.9 = 29.997
+        // setScale(2, HALF_UP)：取到小數 2 位（分），第 3 位四捨五入 → 30.00
+        //   也讓結果固定 2 位小數：1000 × 0.8 算出來是 800.0，setScale 後是 800.00
         return amount.multiply(rate).setScale(2, RoundingMode.HALF_UP);
     }
 
@@ -1809,6 +1844,47 @@ public record Point(int x, int y) { }
 
 編譯器自動產生：`private final` 欄位、全參數建構子、`x()` / `y()` 存取器、`equals`、`hashCode`、`toString`。
 
+上面那一行，等於你手寫了下面這個類別（跟 2.10 的 `Point` 幾乎一樣）：
+
+```java
+import java.util.Objects;
+
+public final class Point {                 // final：不能被繼承
+
+    private final int x;                   // 每個元件變成一個 private final 欄位
+    private final int y;
+
+    public Point(int x, int y) {           // 全參數建構子，參數順序 = 宣告順序
+        this.x = x;
+        this.y = y;
+    }
+
+    public int x() { return x; }           // 存取器：名稱跟欄位一樣，沒有 get 前綴
+    public int y() { return y; }           // 沒有 setter，建好之後就不能改
+
+    @Override
+    public boolean equals(Object o) {      // 所有欄位都相等才算相等
+        if (this == o) return true;
+        if (!(o instanceof Point other)) return false;
+        return x == other.x && y == other.y;
+    }
+
+    @Override
+    public int hashCode() {                // 用所有欄位算（實際算法由 JDK 決定，這裡用 Objects.hash 示意）
+        return Objects.hash(x, y);
+    }
+
+    @Override
+    public String toString() {             // 格式固定是 Point[x=1, y=2]
+        return "Point[x=" + x + ", y=" + y + "]";
+    }
+}
+```
+
+建構、取值、比較、印出，兩者的行為一樣。手寫版做不到的是：真正的 `record` 會繼承 `java.lang.Record`，
+手寫類別寫 `extends Record` 會編譯錯誤（`classes cannot directly extend Record`），
+所以第 12 章 12.10 的 record pattern（解構）這類只認 `record` 的功能，手寫類別用不了。
+
 ```java
 public class RecordPreview {
 
@@ -1837,7 +1913,8 @@ public class RecordPreview {
 
 ## 2.16 練習專案：Todo CLI 第一版
 
-現在把本章的東西組成一個能跑的東西。目錄結構：
+現在把本章的東西組成一個能跑的東西。
+目錄在第 00 章 0.10 已經建好，只要把下面這些檔案放進對應的 package：
 
 ```
 demo/

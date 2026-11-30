@@ -1,5 +1,33 @@
 # 第 01 章：路由與參數綁定
 
+<!-- toc -->
+
+[← 回到本站目錄](README.md)
+
+<details>
+<summary>本章目錄</summary>
+
+- [1.1 學習目標](#11-學習目標)
+- [1.2 `@RestController` 到底是什麼](#12-restcontroller-到底是什麼)
+- [1.3 `@RequestMapping` 家族](#13-requestmapping-家族)
+- [1.4 `@PathVariable`](#14-pathvariable)
+- [1.5 `@RequestParam`](#15-requestparam)
+- [1.6 `@RequestBody`](#16-requestbody)
+- [1.7 把查詢參數綁成一個物件 ★](#17-把查詢參數綁成一個物件-)
+- [1.8 `@RequestHeader`、`@CookieValue`、`@RequestAttribute`](#18-requestheadercookievaluerequestattribute)
+- [1.9 型別轉換](#19-型別轉換)
+- [1.10 `Pageable`：用還是不用](#110-pageable用還是不用)
+- [1.11 回應：三種寫法與選擇](#111-回應三種寫法與選擇)
+- [1.12 shop-service：把 URL 表變成方法簽章](#112-shop-service把-url-表變成方法簽章)
+- [1.13 常見誤區](#113-常見誤區)
+- [1.14 本章練習](#114-本章練習)
+- [1.15 驗收清單](#115-驗收清單)
+- [1.16 下一章預告](#116-下一章預告)
+
+</details>
+
+<!-- /toc -->
+
 > 這一章要做的事很具體：把 03-rest-api 定案的 **83 條 URL** 變成 Java 方法簽章。
 >
 > 聽起來像是「查一下 `@GetMapping` 怎麼寫」就結束了。
